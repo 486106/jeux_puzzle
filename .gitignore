@@ -1,0 +1,15 @@
+
+# Java compiled files
+*.class
+
+# Build folders
+build/
+dist/
+
+# IDE files 
+.nbproject/
+.idea/
+*.iml
+.vscode/
+# Logs
+*.log
