@@ -11,6 +11,8 @@ public class PuzzleModel extends AbstractModeleEcoutable {
     private int colonnes;
     private int nbCoups;
     private static final int CASE_VIDE = 0; 
+    private long tempsDebut;
+    private long tempsFin;
     
     public PuzzleModel(int lignes, int colonnes) {
         this.lignes = lignes;
@@ -34,127 +36,108 @@ public class PuzzleModel extends AbstractModeleEcoutable {
         this(4, 4);
     }
     
-    public void melanger() {
-   
+    public void gauche() 
+    {
+        int[] posVide = trouverPositionVide();
+        int l = posVide[0];
+        int c = posVide[1];
 
-        long debut = System.currentTimeMillis();
+        if (c < colonnes - 1) {
+            deplacerPourMelange(l, c + 1);
+        }
+    }
+
+    public void droite() {
+        int[] posVide = trouverPositionVide();
+        int l = posVide[0];
+        int c = posVide[1];
+
+        if (c > 0) {
+            deplacerPourMelange(l, c - 1);
+        }
+    }
+
+    public void haut() {
+        int[] posVide = trouverPositionVide();
+        int l = posVide[0];
+        int c = posVide[1];
+
+        if (l < lignes - 1) {
+            deplacerPourMelange(l + 1, c);
+        }
+    }
+
+    public void bas() {
+        int[] posVide = trouverPositionVide();
+        int l = posVide[0];
+        int c = posVide[1];
+
+        if (l > 0) {
+            deplacerPourMelange(l - 1, c);
+        }
+    }
+
+    public void melanger() 
+    {
+
+        
 
         Random rand = new Random();
-        int nbPieces = (lignes * colonnes) - 1; // Toutes sauf la case vide
-        
-        // Tableau pour suivre quelles pièces ont été déplacées (indices de 1 à nbPieces)
-        boolean[] piecesDeplacees = new boolean[nbPieces + 1]; // +1 pour utiliser les indices naturels
-        int compteurPiecesDeplacees = 0;
-        int deplacementsEffectues = 0;
-        
-        // On fait au moins 3 fois le nombre de pièces pour bien mélanger
-        int nbDeplacementsMin = nbPieces * 3;
-        
-        while (compteurPiecesDeplacees < nbPieces || deplacementsEffectues < nbDeplacementsMin) {
-            // Trouver la case vide
-            int[] posVide = trouverPositionVide();
-            int lVide = posVide[0];
-            int cVide = posVide[1];
-            
-            // Récupérer toutes les pièces déplaçables
-            List<int[]> deplacementsPossibles = new ArrayList<>();
-            List<int[]> piecesNonDeplacees = new ArrayList<>();
-            
-            // Vérifier les 4 directions
-            if (lVide > 0) {
-                int[] pos = new int[]{lVide - 1, cVide};
-                deplacementsPossibles.add(pos);
-                int valeurPiece = grille[pos[0]][pos[1]];
-                if (valeurPiece != CASE_VIDE && !piecesDeplacees[valeurPiece]) {
-                    piecesNonDeplacees.add(pos);
-                }
-            }
-            if (lVide < lignes - 1) {
-                int[] pos = new int[]{lVide + 1, cVide};
-                deplacementsPossibles.add(pos);
-                int valeurPiece = grille[pos[0]][pos[1]];
-                if (valeurPiece != CASE_VIDE && !piecesDeplacees[valeurPiece]) {
-                    piecesNonDeplacees.add(pos);
-                }
-            }
-            if (cVide > 0) {
-                int[] pos = new int[]{lVide, cVide - 1};
-                deplacementsPossibles.add(pos);
-                int valeurPiece = grille[pos[0]][pos[1]];
-                if (valeurPiece != CASE_VIDE && !piecesDeplacees[valeurPiece]) {
-                    piecesNonDeplacees.add(pos);
-                }
-            }
-            if (cVide < colonnes - 1) {
-                int[] pos = new int[]{lVide, cVide + 1};
-                deplacementsPossibles.add(pos);
-                int valeurPiece = grille[pos[0]][pos[1]];
-                if (valeurPiece != CASE_VIDE && !piecesDeplacees[valeurPiece]) {
-                    piecesNonDeplacees.add(pos);
-                }
-            }
-            
-            // Choisir une pièce à déplacer
-            int[] choix;
-            if (!piecesNonDeplacees.isEmpty() && compteurPiecesDeplacees < nbPieces) {
-                // Priorité aux pièces jamais déplacées
-                choix = piecesNonDeplacees.get(rand.nextInt(piecesNonDeplacees.size()));
-                int valeurPiece = grille[choix[0]][choix[1]];
-                if (!piecesDeplacees[valeurPiece]) {
-                    piecesDeplacees[valeurPiece] = true;
-                    compteurPiecesDeplacees++;
-                }
-            } else {
-                // Sinon, prendre au hasard parmi toutes
-                choix = deplacementsPossibles.get(rand.nextInt(deplacementsPossibles.size()));
-            }
-            
-            // Effectuer le déplacement (sans incrémenter nbCoups car c'est le mélange)
-            deplacerPourMelange(choix[0], choix[1]);
-            deplacementsEffectues++;
 
+        int nbMelanges = lignes * colonnes * 20;
 
-        long duree = System.currentTimeMillis() - debut;
+        for (int i = 0; i < nbMelanges; i++) {
+
+            int direction = rand.nextInt(4);
+
+            switch (direction) {
+
+                case 0:
+                    gauche();
+                    break;
+
+                case 1:
+                    droite();
+                    break;
+
+                case 2:
+                    haut();
+                    break;
+
+                case 3:
+                    bas();
+                    break;
+            }
         }
-        
-        this.nbCoups = 0;
+        long duree = System.currentTimeMillis() - debut;
+        nbCoups = 0;
+        this.tempsDebut = System.currentTimeMillis();
         fireChangement();
     }
-    
-    /**
-     * Méthode privée pour déplacer pendant le mélange sans incrémenter nbCoups
-     */
-    private void deplacerPourMelange(int l, int c) {
-        int[] posVide = trouverPositionVide();
-        int lVide = posVide[0];
-        int cVide = posVide[1];
-        
-        // Vérifier si la pièce est déplaçable
-        if ((Math.abs(l - lVide) + Math.abs(c - cVide)) == 1) {
-            // Échanger les valeurs
-            grille[lVide][cVide] = grille[l][c];
-            grille[l][c] = CASE_VIDE;
-        }
-    }
-    
-    
-    public boolean deplacer(int l, int c) {
+
+
+    // Ici on ne notifie pas les écouteurs
+  private boolean deplacerPourMelange(int l, int c) {
         if (!estDeplacable(l, c)) {
             return false;
         }
-        
         int[] posVide = trouverPositionVide();
         int lVide = posVide[0];
         int cVide = posVide[1];
-        
-        // Échanger les valeurs
+    
         grille[lVide][cVide] = grille[l][c];
         grille[l][c] = CASE_VIDE;
-        
+    
         nbCoups++;
-        fireChangement(); // Notifier les vues
         return true;
     }
+    
+    
+   public void deplacer(int l, int c) {
+    if (deplacerPourMelange(l, c)) {
+        fireChangement(); // On ne notifie QUE si on appelle deplacer manuellement
+    }
+}
     
     public boolean estDeplacable(int l, int c) {
         if (l < 0 || l >= lignes || c < 0 || c >= colonnes) {
@@ -187,7 +170,12 @@ public class PuzzleModel extends AbstractModeleEcoutable {
         }
         return true;
     }
-    
+    public long getTempsEcoule() {
+        if (estResolu()) {
+            return (System.currentTimeMillis() - tempsDebut) / 1000; 
+        }
+        return (System.currentTimeMillis() - tempsDebut) / 1000;
+    }
     
     private int[] trouverPositionVide() {
         for (int i = 0; i < lignes; i++) {

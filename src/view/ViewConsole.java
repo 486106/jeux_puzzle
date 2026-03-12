@@ -23,6 +23,7 @@ public class ViewConsole implements EcouteurModele {
         
         if (modele.estResolu()) {
             System.out.println("BRAVO ! Vous avez résolu le puzzle en " + modele.getNbCoups() + " coups !");
+            System.out.println("Temps de jeux : " + modele.getTempsEcoule() + " secondes");
         }
     }
     
