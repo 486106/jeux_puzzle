@@ -77,11 +77,14 @@ public class PuzzleModel extends AbstractModeleEcoutable {
         }
     }
 
+
+    public void deplacerGauche() { gauche(); fireChangement(); }
+    public void deplacerDroite() { droite(); fireChangement(); }
+    public void deplacerHaut()   { haut();   fireChangement(); }
+    public void deplacerBas()    { bas();    fireChangement(); }
+
     public void melanger() 
     {
-
-        
-
         Random rand = new Random();
 
         int nbMelanges = lignes * colonnes * 20;
@@ -109,7 +112,6 @@ public class PuzzleModel extends AbstractModeleEcoutable {
                     break;
             }
         }
-        long duree = System.currentTimeMillis() - debut;
         nbCoups = 0;
         this.tempsDebut = System.currentTimeMillis();
         fireChangement();
