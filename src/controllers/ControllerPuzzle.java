@@ -11,9 +11,7 @@ public class ControllerPuzzle implements KeyListener, ActionListener {
         this.modele = modele;
     }
 
-    // -------------------------
-    // CLAVIER
-    // -------------------------
+    // Gestion du clavier
     @Override
     public void keyPressed(KeyEvent e) {
 
@@ -22,20 +20,24 @@ public class ControllerPuzzle implements KeyListener, ActionListener {
         int[] posVide = trouverCaseVide();
         int l = posVide[0];
         int c = posVide[1];
-
+        
         if(key == KeyEvent.VK_H || key == KeyEvent.VK_UP){
+			//on déplace la pièce sous la case vide.
             modele.deplacer(l+1, c);
         }
 
         if(key == KeyEvent.VK_B || key == KeyEvent.VK_DOWN){
+			//On déplace la pièce au-dessus de la case vide.
             modele.deplacer(l-1, c);
         }
 
         if(key == KeyEvent.VK_G || key == KeyEvent.VK_LEFT){
+			//On déplace la pièce à droite de la case vide
             modele.deplacer(l, c+1);
         }
 
         if(key == KeyEvent.VK_D || key == KeyEvent.VK_RIGHT){
+			//On déplace la pièce à gauche de la case vide.
             modele.deplacer(l, c-1);
         }
     }
@@ -46,24 +48,20 @@ public class ControllerPuzzle implements KeyListener, ActionListener {
     @Override
     public void keyTyped(KeyEvent e) {}
 
-
-
-    // -------------------------
-    // BOUTONS
-    // -------------------------
+    // Gestion des boutons
     @Override
     public void actionPerformed(ActionEvent e){
 
         String cmd = e.getActionCommand();
 
-        // bouton mélanger
+        // Si la commande est "restart" on mélange le puzzle et on remet les coups à 0
         if(cmd.equals("restart")){
             modele.melanger();
             modele.resetNbCoups();
             return;
         }
 
-        // bouton de la grille
+        // bouton d'une case de la grille
         String[] pos = cmd.split(",");
 
         int l = Integer.parseInt(pos[0]);
@@ -72,11 +70,8 @@ public class ControllerPuzzle implements KeyListener, ActionListener {
         modele.deplacer(l,c);
     }
 
-
-
-    // -------------------------
-    // utilitaire
-    // -------------------------
+    // parcourt toutes les cases de la grille du puzzle pour trouver la case vide
+       //et retourne sa position 
     private int[] trouverCaseVide(){
 
         for(int i = 0; i < modele.getLignes(); i++){
