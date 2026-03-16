@@ -41,9 +41,10 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
                 JButton bouton = new JButton();
                 bouton.setFont(new Font("Arial", Font.BOLD, 50));
 
-                // connecter la souris au contrôleur
-                bouton.addMouseListener(controller);
-
+                bouton.setActionCommand(i + "," + j);
+                // connecter le bouton au controller
+                bouton.addActionListener(controller);
+                
                 boutons[i][j] = bouton;
 
                 panelGrille.add(bouton);
