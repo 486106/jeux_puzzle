@@ -21,7 +21,7 @@ public class ViewConsole implements EcouteurModele {
         if (modele.estResolu()) {
             System.out.println("   BRAVO ! Vous avez gagné !");
             System.out.println("   Nombre total de Coups : " + modele.getNbCoups());
-            System.out.println("   Temps de jeux : " + modele.getTempsEcoule());
+            System.out.println("   Temps de jeux : " + modele.getTempsEcoule() + " secondes ");
         }
     }
     
@@ -59,8 +59,8 @@ public class ViewConsole implements EcouteurModele {
             switch (input) {
                 case "b": modele.deplacerHaut();   break;
                 case "h": modele.deplacerBas();    break;
-                case "g": modele.deplacerGauche(); break;
-                case "d": modele.deplacerDroite(); break;
+                case "d": modele.deplacerGauche(); break;
+                case "g": modele.deplacerDroite(); break;
                 case "m": modele.melanger();       break;
                 case "q": 
                     continuer = false; 

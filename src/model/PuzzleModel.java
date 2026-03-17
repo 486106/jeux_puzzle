@@ -43,7 +43,7 @@ public class PuzzleModel extends AbstractModeleEcoutable {
         int c = posVide[1];
 
         if (c < colonnes - 1) {
-            deplacerPourMelange(l, c + 1);
+            deplacer(l, c + 1);
         }
     }
 
@@ -53,7 +53,7 @@ public class PuzzleModel extends AbstractModeleEcoutable {
         int c = posVide[1];
 
         if (c > 0) {
-            deplacerPourMelange(l, c - 1);
+            deplacer(l, c - 1);
         }
     }
 
@@ -63,7 +63,7 @@ public class PuzzleModel extends AbstractModeleEcoutable {
         int c = posVide[1];
 
         if (l < lignes - 1) {
-            deplacerPourMelange(l + 1, c);
+            deplacer(l + 1, c);
         }
     }
 
@@ -73,7 +73,7 @@ public class PuzzleModel extends AbstractModeleEcoutable {
         int c = posVide[1];
 
         if (l > 0) {
-            deplacerPourMelange(l - 1, c);
+            deplacer(l - 1, c);
         }
     }
 
@@ -119,7 +119,7 @@ public class PuzzleModel extends AbstractModeleEcoutable {
 
 
     // Ici on ne notifie pas les écouteurs
-  private boolean deplacerPourMelange(int l, int c) {
+  private boolean deplacer(int l, int c) {
         if (!estDeplacable(l, c)) {
             return false;
         }
@@ -134,12 +134,7 @@ public class PuzzleModel extends AbstractModeleEcoutable {
         return true;
     }
     
-    
-   public void deplacer(int l, int c) {
-    if (deplacerPourMelange(l, c)) {
-        fireChangement(); // On ne notifie QUE si on appelle deplacer manuellement
-    }
-}
+
     
     public boolean estDeplacable(int l, int c) {
         if (l < 0 || l >= lignes || c < 0 || c >= colonnes) {
