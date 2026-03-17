@@ -1,4 +1,3 @@
-
 import model.PuzzleModel;
 import view.ViewConsole;
 
