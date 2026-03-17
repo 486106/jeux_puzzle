@@ -616,7 +616,28 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
                             // Redimensionner exactement à la taille du bouton, sans marge
                             Image scaled = fragments[ligneFragment][colFragment]
                                 .getScaledInstance(bw, bh, Image.SCALE_SMOOTH);
-                            boutons[i][j].setIcon(new ImageIcon(scaled));
+                            // Dessiner le numéro par-dessus le fragment
+                            BufferedImage imgAvecNum = new BufferedImage(bw, bh, BufferedImage.TYPE_INT_ARGB);
+                            Graphics2D g2 = imgAvecNum.createGraphics();
+                            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                            g2.drawImage(scaled, 0, 0, null);
+                            // Fond semi-transparent derrière le numéro
+                            int fontSize = Math.max(14, bw / 3);
+                            g2.setFont(new Font("Segoe UI", Font.BOLD, fontSize));
+                            FontMetrics fm = g2.getFontMetrics();
+                            String num = String.valueOf(valeur);
+                            int tw = fm.stringWidth(num);
+                            int th = fm.getAscent();
+                            int px = (bw - tw) / 2;
+                            int py = (bh + th) / 2;
+                            // Fond noir arrondi
+                            g2.setColor(new Color(0, 0, 0, 150));
+                            g2.fillRoundRect(px - 6, py - th - 2, tw + 12, th + 8, 8, 8);
+                            // Texte blanc
+                            g2.setColor(Color.WHITE);
+                            g2.drawString(num, px, py);
+                            g2.dispose();
+                            boutons[i][j].setIcon(new ImageIcon(imgAvecNum));
                             boutons[i][j].setText("");
                             boutons[i][j].setMargin(new Insets(0, 0, 0, 0));
                             boutons[i][j].setBorder(BorderFactory.createLineBorder(new Color(80, 80, 100), 1));
