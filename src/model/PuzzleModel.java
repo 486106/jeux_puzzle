@@ -54,7 +54,6 @@ public class PuzzleModel extends AbstractModeleEcoutable {
         grille[l][c] = CASE_VIDE;
         
         nbCoups++;
-        fireChangement(); // Notifier les vues
         return true;
     }
     
