@@ -123,7 +123,7 @@ public class PuzzleModel extends AbstractModeleEcoutable {
     /**
      * Méthode privée pour déplacer pendant le mélange sans incrémenter nbCoups
      */
-    private void deplacerPourMelange(int l, int c) {
+    private void deplacerPourMelange(int l, int c) { 
         int[] posVide = trouverPositionVide();
         int lVide = posVide[0];
         int cVide = posVide[1];
