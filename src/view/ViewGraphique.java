@@ -515,6 +515,28 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
                 bouton.setPreferredSize(new Dimension(tailleBouton, tailleBouton));
                 bouton.setActionCommand(i + "," + j);
                 bouton.addActionListener(controller);
+                // ajout du survol vert
+				bouton.addMouseListener(new MouseAdapter() {
+					@Override
+					public void mouseEntered(MouseEvent e) {
+
+						String cmd = bouton.getActionCommand();
+						String[] pos = cmd.split(",");
+
+						int l = Integer.parseInt(pos[0]);
+						int c = Integer.parseInt(pos[1]);
+
+						if(modele.estDeplacable(l,c)){
+							bouton.setBackground(Color.GREEN);
+						}
+					}
+
+					@Override
+					public void mouseExited(MouseEvent e) {
+						afficherGrille(); // remet les bonnes couleurs
+					}
+				});
+
                 bouton.setFocusPainted(false);
                 bouton.setMargin(new Insets(0, 0, 0, 0));
                 bouton.setBorder(BorderFactory.createLineBorder(new Color(100, 100, 120), 1));
