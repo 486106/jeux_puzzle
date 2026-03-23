@@ -1,7 +1,7 @@
 import model.PuzzleModel;
 import view.ViewGraphique;
 
-public class TestViewGraphique {
+public class TestViewGraphique{
 
     public static void main(String[] args) {
 

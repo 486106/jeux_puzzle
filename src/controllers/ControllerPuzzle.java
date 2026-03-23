@@ -17,28 +17,25 @@ public class ControllerPuzzle implements KeyListener, ActionListener {
 
         int key = e.getKeyCode();
 
-        int[] posVide = trouverCaseVide();
-        int l = posVide[0];
-        int c = posVide[1];
         
         if(key == KeyEvent.VK_H || key == KeyEvent.VK_UP){
 			//on déplace la pièce sous la case vide.
-            modele.deplacer(l+1, c);
+            modele.deplacerHaut();
         }
 
         if(key == KeyEvent.VK_B || key == KeyEvent.VK_DOWN){
 			//On déplace la pièce au-dessus de la case vide.
-            modele.deplacer(l-1, c);
+            modele.deplacerBas();
         }
 
         if(key == KeyEvent.VK_G || key == KeyEvent.VK_LEFT){
 			//On déplace la pièce à droite de la case vide
-            modele.deplacer(l, c+1);
+            modele.deplacerDroite();
         }
 
         if(key == KeyEvent.VK_D || key == KeyEvent.VK_RIGHT){
 			//On déplace la pièce à gauche de la case vide.
-            modele.deplacer(l, c-1);
+            modele.deplacerGauche();
         }
     }
 
@@ -57,7 +54,7 @@ public class ControllerPuzzle implements KeyListener, ActionListener {
         // Si la commande est "restart" on mélange le puzzle et on remet les coups à 0
         if(cmd.equals("restart")){
             modele.melanger();
-            modele.resetNbCoups();
+            //modele.resetNbCoups();
             return;
         }
 
@@ -67,22 +64,11 @@ public class ControllerPuzzle implements KeyListener, ActionListener {
         int l = Integer.parseInt(pos[0]);
         int c = Integer.parseInt(pos[1]);
 
-        modele.deplacer(l,c);
-    }
-
-    // parcourt toutes les cases de la grille du puzzle pour trouver la case vide
-       //et retourne sa position 
-    private int[] trouverCaseVide(){
-
-        for(int i = 0; i < modele.getLignes(); i++){
-            for(int j = 0; j < modele.getColonnes(); j++){
-
-                if(modele.getValeur(i,j) == 0){
-                    return new int[]{i,j};
-                }
-            }
+       boolean aBouge = modele.deplacer(l, c);
+        
+        if (aBouge) {
+            modele.resetNbCoups(); // On utilise cette méthode car elle contient fireChangement()
         }
-
-        return null;
     }
+   
 }

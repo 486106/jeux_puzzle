@@ -1,3 +1,3 @@
-javac -d build src/utils/*.java src/model/*.java src/view/*.java src/Main.java
-java -cp build Main
+javac -d build src/utils/*.java src/model/*.java src/controllers/*.java src/view/*.java src/TestViewGraphique.java
+java -cp build TestViewGraphique
 
