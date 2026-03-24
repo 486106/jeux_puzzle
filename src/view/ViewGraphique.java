@@ -600,14 +600,20 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
     // ============================================================
     //  MISE À JOUR DE L'AFFICHAGE
     // ============================================================
-    @Override
+   @Override
     public void modeleMisAJour(Object source) {
         afficherGrille();
         if (modele.estResolu()) {
-            JOptionPane.showMessageDialog(this,
-                "🎉 Bravo ! Puzzle résolu en " + modele.getNbCoups() + " coups !",
-                "Félicitations !",
-                JOptionPane.INFORMATION_MESSAGE);
+            // On prépare le message complet avec des retours à la ligne (\n)
+            String message = "🎉 Bravo ! Puzzle résolu en " + modele.getNbCoups() + " coups !\n"
+                       + "⏱ Temps de jeu : " + modele.getTempsEcoule() + " secondes !";
+
+            JOptionPane.showMessageDialog(
+                this,                 // Parent
+                message,              // Le message (Corps du texte)
+                "Félicitations !",    // Le titre de la fenêtre
+                JOptionPane.INFORMATION_MESSAGE // L'icône
+            );
         }
     }
 
