@@ -103,15 +103,16 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
     //  Chargement de l'image de fond
     // ============================================================
     private void chargerImageFond() {
-        try {
-            File f = new File(CHEMIN_BACKGROUND);
-            if (f.exists()) {
-                backgroundImage = ImageIO.read(f);
-            }
-        } catch (IOException e) {
-            backgroundImage = null;
+    try {
+        // On cherche l'image dans le "classpath" (le dossier build ou src)
+        java.net.URL url = getClass().getResource("/" + CHEMIN_BACKGROUND);
+        if (url != null) {
+            backgroundImage = ImageIO.read(url);
         }
+    } catch (IOException e) {
+        backgroundImage = null;
     }
+}
 
     // ============================================================
     //  ÉCRAN 1 : ACCUEIL
@@ -578,6 +579,7 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
 
         addKeyListener(controller);
         setFocusable(true);
+        this.requestFocusInWindow(); // <--- INDISPENSABLE pour que les touches fonctionnent immédiatement
 
         // Rafraîchir les images une fois que la grille est réellement affichée (taille réelle des boutons)
         panelGrille.addComponentListener(new ComponentAdapter() {
@@ -710,12 +712,12 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
 
     private BufferedImage chargerImage(String chemin) {
         try {
-            File f = new File(chemin);
-            if (f.exists()) {
-                return ImageIO.read(f);
+            java.net.URL url = getClass().getResource("/" + chemin);
+            if (url != null) {
+                return ImageIO.read(url);
             }
         } catch (IOException e) {
-            // Silencieux
+        // Silencieux
         }
         return null;
     }
