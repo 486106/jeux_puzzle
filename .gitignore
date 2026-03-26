@@ -2,6 +2,7 @@
 # Java compiled files
 *.class
 
+
 # Build folders
 build/
 dist/

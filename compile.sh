@@ -1,16 +1,25 @@
 #!/bin/bash
 
-# 1. On nettoie et on crée le dossier build
-mkdir -p build
+#  Nettoyage et préparation
+rm -rf build
+rm -f JeuPuzzle.jar
+mkdir -p build/view
 
-# 2. On compile tout proprement
+# On compile tout vers le dossier 'build'
 javac -d build -sourcepath src src/*.java src/**/*.java
 
-# 3. LE TRUC QUI MANQUE : On copie les images au bon endroit !
-# On crée le dossier view dans build s'il n'existe pas
-mkdir -p build/view
-# On copie toutes les images de src/view vers build/view
+# Copie des ressources (Indispensable pour le JAR !)
 cp src/view/*.jpg build/view/
 
-# 4. On lance le test graphique
-java -cp build TestViewGraphique
+# Création du jar:  On le fait AVANT de lancer le jeu, comme ça il est prêt quoi qu'il arrive
+echo "Main-Class: TestViewGraphique" > manifest.txt
+jar cvfm JeuPuzzle.jar manifest.txt -C build .
+rm manifest.txt
+
+echo "---------------------------------------"
+echo " JAR généré : JeuPuzzle.jar"
+echo "---------------------------------------"
+
+# On peut lancer soit le dossier build, soit directement le JAR qu'on vient de créer !
+echo "🚀 Lancement du test..."
+java -jar JeuPuzzle.jar
