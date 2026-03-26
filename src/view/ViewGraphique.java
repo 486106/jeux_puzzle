@@ -103,15 +103,16 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
     //  Chargement de l'image de fond
     // ============================================================
     private void chargerImageFond() {
-        try {
-            File f = new File(CHEMIN_BACKGROUND);
-            if (f.exists()) {
-                backgroundImage = ImageIO.read(f);
-            }
-        } catch (IOException e) {
-            backgroundImage = null;
+    try {
+        // On cherche l'image dans le "classpath" (le dossier build ou src)
+        java.net.URL url = getClass().getResource("/" + CHEMIN_BACKGROUND);
+        if (url != null) {
+            backgroundImage = ImageIO.read(url);
         }
+    } catch (IOException e) {
+        backgroundImage = null;
     }
+}
 
     // ============================================================
     //  ÉCRAN 1 : ACCUEIL
@@ -515,6 +516,28 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
                 bouton.setPreferredSize(new Dimension(tailleBouton, tailleBouton));
                 bouton.setActionCommand(i + "," + j);
                 bouton.addActionListener(controller);
+                // ajout du survol vert
+				bouton.addMouseListener(new MouseAdapter() {
+					@Override
+					public void mouseEntered(MouseEvent e) {
+
+						String cmd = bouton.getActionCommand();
+						String[] pos = cmd.split(",");
+
+						int l = Integer.parseInt(pos[0]);
+						int c = Integer.parseInt(pos[1]);
+
+						if(modele.estDeplacable(l,c)){
+							bouton.setBackground(Color.GREEN);
+						}
+					}
+
+					@Override
+					public void mouseExited(MouseEvent e) {
+						afficherGrille(); // remet les bonnes couleurs
+					}
+				});
+
                 bouton.setFocusPainted(false);
                 bouton.setMargin(new Insets(0, 0, 0, 0));
                 bouton.setBorder(BorderFactory.createLineBorder(new Color(100, 100, 120), 1));
@@ -556,6 +579,7 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
 
         addKeyListener(controller);
         setFocusable(true);
+        this.requestFocusInWindow(); // <--- INDISPENSABLE pour que les touches fonctionnent immédiatement
 
         // Rafraîchir les images une fois que la grille est réellement affichée (taille réelle des boutons)
         panelGrille.addComponentListener(new ComponentAdapter() {
@@ -576,14 +600,20 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
     // ============================================================
     //  MISE À JOUR DE L'AFFICHAGE
     // ============================================================
-    @Override
+   @Override
     public void modeleMisAJour(Object source) {
         afficherGrille();
         if (modele.estResolu()) {
-            JOptionPane.showMessageDialog(this,
-                "🎉 Bravo ! Puzzle résolu en " + modele.getNbCoups() + " coups !",
-                "Félicitations !",
-                JOptionPane.INFORMATION_MESSAGE);
+            // On prépare le message complet avec des retours à la ligne (\n)
+            String message = "🎉 Bravo ! Puzzle résolu en " + modele.getNbCoups() + " coups !\n"
+                       + "⏱ Temps de jeu : " + modele.getTempsEcoule() + " secondes !";
+
+            JOptionPane.showMessageDialog(
+                this,                 // Parent
+                message,              // Le message (Corps du texte)
+                "Félicitations !",    // Le titre de la fenêtre
+                JOptionPane.INFORMATION_MESSAGE // L'icône
+            );
         }
     }
 
@@ -688,12 +718,12 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
 
     private BufferedImage chargerImage(String chemin) {
         try {
-            File f = new File(chemin);
-            if (f.exists()) {
-                return ImageIO.read(f);
+            java.net.URL url = getClass().getResource("/" + chemin);
+            if (url != null) {
+                return ImageIO.read(url);
             }
         } catch (IOException e) {
-            // Silencieux
+        // Silencieux
         }
         return null;
     }

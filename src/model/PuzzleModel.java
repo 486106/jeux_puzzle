@@ -54,6 +54,7 @@ public class PuzzleModel extends AbstractModeleEcoutable {
         grille[l][c] = CASE_VIDE;
         
         nbCoups++;
+        
         return true;
     }
     
@@ -180,7 +181,7 @@ public class PuzzleModel extends AbstractModeleEcoutable {
         return (System.currentTimeMillis() - tempsDebut) / 1000;
     }
     
-    private int[] trouverPositionVide() {
+    public int[] trouverPositionVide() {
         for (int i = 0; i < lignes; i++) {
             for (int j = 0; j < colonnes; j++) {
                 if (grille[i][j] == CASE_VIDE) {
