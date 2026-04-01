@@ -2,6 +2,7 @@ package controllers;
 
 import java.awt.event.*;
 import model.PuzzleModel;
+import utils.AbstractModeleEcoutable;
 
 public class ControllerPuzzle implements KeyListener, ActionListener {
 
@@ -18,19 +19,19 @@ public class ControllerPuzzle implements KeyListener, ActionListener {
         int key = e.getKeyCode();
         
         if(key == KeyEvent.VK_H || key == KeyEvent.VK_UP){
-            modele.deplacerHaut();
-        }
-
-        if(key == KeyEvent.VK_B || key == KeyEvent.VK_DOWN){
             modele.deplacerBas();
         }
 
+        if(key == KeyEvent.VK_B || key == KeyEvent.VK_DOWN){
+            modele.deplacerHaut();
+        }
+
         if(key == KeyEvent.VK_G || key == KeyEvent.VK_LEFT){
-            modele.deplacerGauche();
+            modele.deplacerDroite();
         }
 
         if(key == KeyEvent.VK_D || key == KeyEvent.VK_RIGHT){
-            modele.deplacerDroite();
+            modele.deplacerGauche();
         }
     }
 
@@ -60,5 +61,6 @@ public class ControllerPuzzle implements KeyListener, ActionListener {
         int c = Integer.parseInt(pos[1]);
 
         modele.deplacer(l,c);
+        modele.fireChangement();
     }
 }
