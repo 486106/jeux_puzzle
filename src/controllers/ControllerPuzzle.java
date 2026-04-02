@@ -4,9 +4,9 @@ import java.awt.event.*;
 import model.PuzzleModel;
 import utils.AbstractModeleEcoutable;
 /**
- * Controlleur : implemente KeyListener, ActionLIstener
- * KeyLIstener : pour gérer le clavier pour se déplacer
- * ActionListener : pour la souris et les autres
+ * Controlleur  implemente KeyListener, ActionLIstener
+ * KeyLIstener  pour gérer le clavier pour se déplacer
+ * ActionListener  pour la souris et les autres
  * A chaque fois on notifie les vues avec le fireChangement
  */
 
@@ -19,9 +19,8 @@ public class ControllerPuzzle implements KeyListener, ActionListener {
     }
 
     /**
-     * @param : l'evenement c'est à dire le fait de cliquer sur une touche du clavier
+     * @param e c'est à dire l'evenement du fait de cliquer sur une touche du clavier
      * on appelle nos méthodes de déplacement selon les touches du clavier ou les touche h,b,g,d
-     * @return : un void
      */
     @Override
     public void keyPressed(KeyEvent e) {
@@ -53,9 +52,8 @@ public class ControllerPuzzle implements KeyListener, ActionListener {
 
     /**
      * Gestion des boutons
-     * @param : un évènement , une action
+     * @param  e évènement , une action
      * ici si on déplace avec les souris on notifie les vues
-     * @return : un void
      */
     @Override
     public void actionPerformed(ActionEvent e){

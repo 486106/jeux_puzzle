@@ -2,7 +2,7 @@ package utils;
 
 import java.util.ArrayList;
 
-public abstract  class AbstractModeleEcoutable implements ModeleEcoutable {
+public abstract class AbstractModeleEcoutable implements ModeleEcoutable {
     // La liste qui stocke toutes les vues abonnées (console, interface graphique, etc.)
     //private List<EcouteurModele> ecouteurs;
     private ArrayList<EcouteurModele> ecouteurs = new ArrayList<>();

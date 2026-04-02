@@ -18,10 +18,9 @@ public class PuzzleModel extends AbstractModeleEcoutable {
 
     /**
      * COnstructeur
-     * @param : lignes = nombre de lignes du puzzle
-     * @param : colonnes = nombre  de colonnes
-     * @requires : lignes>=2 && colonnes >=2
-     * @ensures : initialisation
+     * @param lignes = nombre de lignes du puzzle
+     * @param colonnes = nombre  de colonnes
+     * @requires  lignes>=2 et colonnes >=2
      */
     
     public PuzzleModel(int lignes, int colonnes) {
@@ -50,8 +49,8 @@ public class PuzzleModel extends AbstractModeleEcoutable {
      * Déplace la pièce à la position (l, c) si possible (pour le joueur)
      * @param l ligne de la pièce à déplacer
      * @param c colonne de la pièce à déplacer
-     * @requires :  l >= 0 && l < getLignes() && c >= 0 && c < getColonnes()
-     * @ensures :  le nombre de coups augmente de 1 si le mouvement est valide.
+     * @requires   l >= 0 et l < getLignes() et c >= 0 et c < getColonnes()
+     * @ensures   le nombre de coups augmente de 1 si le mouvement est valide.
      * @return true si déplacement effectué, false sinon
      */
     public boolean deplacer(int l, int c) {
@@ -75,7 +74,7 @@ public class PuzzleModel extends AbstractModeleEcoutable {
     /**
      * Vérifie si la pièce à (l, c) est déplaçable
      * c = colonnes de la case vide
-     * @requires : c<colonnes-1 (colonnes = nombre de colonnes du puzzle)
+     * c<colonnes-1 (colonnes = nombre de colonnes du puzzle)
      * déplace la case vide à gauche
      */
     public void gauche() 
@@ -90,7 +89,7 @@ public class PuzzleModel extends AbstractModeleEcoutable {
     }
     /**
      * Vérifie si la pièce à (l, c) est déplaçable
-     * @requires : c>0 (0 car colonnes de position 0 à 3)
+     *  c>0 (0 car colonnes de position 0 à 3)
      * déplace la case vide à droite 
      */
     public void droite() {
@@ -175,7 +174,9 @@ public class PuzzleModel extends AbstractModeleEcoutable {
     }
     /**
      * Savoir si la case où se trouve la position vide est déplaçable
-     * @return : 1 si c'est oui et 0 sinon
+     * @param l la ligne de la case vide
+     * @param c colonne de la case vide
+     * @return  1 si c'est oui et 0 sinon
      */
     public boolean estDeplacable(int l, int c) {
         if (l < 0 || l >= lignes || c < 0 || c >= colonnes) {
@@ -193,7 +194,7 @@ public class PuzzleModel extends AbstractModeleEcoutable {
     /**
      * Vérifie si le puzzle est résolu
      * C'est résolu si les cases sont ordonnées
-     * @return : 1 si le jeu est fini, 0 sinon
+     * @return  1 si le jeu est fini, 0 sinon
      */
     public boolean estResolu() {
         int valeurAttendue = 1;
@@ -213,6 +214,7 @@ public class PuzzleModel extends AbstractModeleEcoutable {
     /**
      * Calculer le temps écoulé pour finir
      * on prend le temps auquel le jeu est résolu - temps de début du jeu
+     * @return le temps de résolution du jeu
      */
     public long getTempsEcoule() {
         if (estResolu()) {
@@ -222,6 +224,7 @@ public class PuzzleModel extends AbstractModeleEcoutable {
     }
     /**
      * Trouver à chaque fois les coordonnées de la case vide
+     * @return un tableau où on a la ligne et la colonne de la case vide
      */
     public int[] trouverPositionVide() {
         for (int i = 0; i < lignes; i++) {
@@ -234,7 +237,12 @@ public class PuzzleModel extends AbstractModeleEcoutable {
         return null; // Normalement jamais
     }
     
-
+    /**
+     * On veut returner la valeur de la grille
+     * @param l ligne
+     * @param c colonne
+     * @return un entier si vrai, -1 sinon
+     */
     public int getValeur(int l, int c) {
         if (l >= 0 && l < lignes && c >= 0 && c < colonnes) {
             return grille[l][c];

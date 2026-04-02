@@ -128,7 +128,7 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
 
 
     /**
-     * ÉCRAN 1 : ACCUEIL (selon notre CardLayout)
+     * ÉCRAN 1  ACCUEIL (selon notre CardLayout)
      */
     private JPanel creerEcranAccueil() {
         JPanel panel = new JPanel(new GridBagLayout());
@@ -180,7 +180,7 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
     }
 
     /**
-     * ÉCRAN 2 : CHOIX DU MODE (Chiffres / Image)
+     * ÉCRAN 2  CHOIX DU MODE (Chiffres / Image)
      * Bouton Jouer avec Chiffres (gauche)
      * Bouton Jouer avec Image (droite)
      * Bouton Retour
@@ -313,7 +313,7 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
     }
     
     /**
-     * ÉCRAN 3 : CHOIX DE LA TAILLE DE GRILLE
+     * ÉCRAN 3  CHOIX DE LA TAILLE DE GRILLE
      */
     private JPanel creerEcranChoixTaille() {
         JPanel panel = new JPanel(new GridBagLayout());
@@ -391,7 +391,7 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
     }
 
     /**
-     * ÉCRAN 4 : CHOIX DE L'IMAGE(pomme,maison,chiot)
+     * ÉCRAN 4  CHOIX DE L'IMAGE(pomme,maison,chiot)
      */
     private JPanel creerEcranChoixImage() {
         JPanel panel = new JPanel(new GridBagLayout());
@@ -482,7 +482,7 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
     }
 
     /**
-     *  ÉCRAN 5 : JEU
+     *  ÉCRAN 5  JEU
      */
     private JPanel creerEcranJeu() {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
