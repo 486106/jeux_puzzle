@@ -3,6 +3,10 @@ package model;
 import java.util.Random;
 import utils.AbstractModeleEcoutable;
 
+/**
+ * Classe moteur qui gère le modele avec les méthodes de déplacement
+ */
+
 public class PuzzleModel extends AbstractModeleEcoutable {
     private int[][] grille;      
     private int lignes;
@@ -11,6 +15,14 @@ public class PuzzleModel extends AbstractModeleEcoutable {
     private static final int CASE_VIDE = 0; 
     private long tempsDebut;
     private long tempsFin;
+
+    /**
+     * COnstructeur
+     * @param : lignes = nombre de lignes du puzzle
+     * @param : colonnes = nombre  de colonnes
+     * @requires : lignes>=2 && colonnes >=2
+     * @ensures : initialisation
+     */
     
     public PuzzleModel(int lignes, int colonnes) {
         this.lignes = lignes;
@@ -38,6 +50,8 @@ public class PuzzleModel extends AbstractModeleEcoutable {
      * Déplace la pièce à la position (l, c) si possible (pour le joueur)
      * @param l ligne de la pièce à déplacer
      * @param c colonne de la pièce à déplacer
+     * @requires :  l >= 0 && l < getLignes() && c >= 0 && c < getColonnes()
+     * @ensures :  le nombre de coups augmente de 1 si le mouvement est valide.
      * @return true si déplacement effectué, false sinon
      */
     public boolean deplacer(int l, int c) {
@@ -60,6 +74,9 @@ public class PuzzleModel extends AbstractModeleEcoutable {
     
     /**
      * Vérifie si la pièce à (l, c) est déplaçable
+     * c = colonnes de la case vide
+     * @requires : c<colonnes-1 (colonnes = nombre de colonnes du puzzle)
+     * déplace la case vide à gauche
      */
     public void gauche() 
     {
@@ -71,7 +88,11 @@ public class PuzzleModel extends AbstractModeleEcoutable {
             deplacer(l, c + 1);
         }
     }
-
+    /**
+     * Vérifie si la pièce à (l, c) est déplaçable
+     * @requires : c>0 (0 car colonnes de position 0 à 3)
+     * déplace la case vide à droite 
+     */
     public void droite() {
         int[] posVide = trouverPositionVide();
         int l = posVide[0];
@@ -81,7 +102,10 @@ public class PuzzleModel extends AbstractModeleEcoutable {
             deplacer(l, c - 1);
         }
     }
-
+    /**
+     * Vérifie si la pièce à (l, c) est déplaçable
+     * déplace la case vide en haut
+     */
     public void haut() {
         int[] posVide = trouverPositionVide();
         int l = posVide[0];
@@ -91,7 +115,10 @@ public class PuzzleModel extends AbstractModeleEcoutable {
             deplacer(l + 1, c);
         }
     }
-
+    /**
+     * Vérifie si la pièce à (l, c) est déplaçable
+     * déplace la case vide en bas
+     */
     public void bas() {
         int[] posVide = trouverPositionVide();
         int l = posVide[0];
@@ -108,6 +135,11 @@ public class PuzzleModel extends AbstractModeleEcoutable {
     public void deplacerHaut()   { haut();   fireChangement(); }
     public void deplacerBas()    { bas();    fireChangement(); }
 
+    /**
+     * Mélanger les positions
+     * On capture le temps de fin du mélange comme le temps de début d'un nouveau jeu
+     * pour calculer la durée de résolution du puzzle
+     */
     public void melanger() 
     {
         Random rand = new Random();
@@ -141,7 +173,10 @@ public class PuzzleModel extends AbstractModeleEcoutable {
         this.tempsDebut = System.currentTimeMillis();
         fireChangement();
     }
-    
+    /**
+     * Savoir si la case où se trouve la position vide est déplaçable
+     * @return : 1 si c'est oui et 0 sinon
+     */
     public boolean estDeplacable(int l, int c) {
         if (l < 0 || l >= lignes || c < 0 || c >= colonnes) {
             return false;
@@ -157,6 +192,8 @@ public class PuzzleModel extends AbstractModeleEcoutable {
     
     /**
      * Vérifie si le puzzle est résolu
+     * C'est résolu si les cases sont ordonnées
+     * @return : 1 si le jeu est fini, 0 sinon
      */
     public boolean estResolu() {
         int valeurAttendue = 1;
@@ -173,14 +210,19 @@ public class PuzzleModel extends AbstractModeleEcoutable {
         }
         return true;
     }
-
+    /**
+     * Calculer le temps écoulé pour finir
+     * on prend le temps auquel le jeu est résolu - temps de début du jeu
+     */
     public long getTempsEcoule() {
         if (estResolu()) {
             return (System.currentTimeMillis() - tempsDebut) / 1000; 
         }
         return (System.currentTimeMillis() - tempsDebut) / 1000;
     }
-    
+    /**
+     * Trouver à chaque fois les coordonnées de la case vide
+     */
     public int[] trouverPositionVide() {
         for (int i = 0; i < lignes; i++) {
             for (int j = 0; j < colonnes; j++) {

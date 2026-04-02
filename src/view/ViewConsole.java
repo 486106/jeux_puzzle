@@ -14,7 +14,9 @@ public class ViewConsole implements EcouteurModele {
         // S'enregistrer comme écouteur
         this.modele.ajoutEcouteur(this);
     }
-    
+    /**
+     * Est appelé quand on résoud le jeu
+     */
     @Override
     public void modeleMisAJour(Object source) {
         afficherGrille();
@@ -25,7 +27,10 @@ public class ViewConsole implements EcouteurModele {
             System.out.println("   Temps de jeux : " + modele.getTempsEcoule() + " secondes ");
         }
     }
-    
+    /**
+     * Méthode qui affiche la grille selon le nombre de lignes et de colonnes mis
+     * Bien sûr ici c'est la vue console donc en terminal
+     */
     public void afficherGrille() {
         System.out.println("\n┌───┬───┬───┬───┐");
         for (int i = 0; i < modele.getLignes(); i++) {
@@ -42,6 +47,12 @@ public class ViewConsole implements EcouteurModele {
         System.out.println("Coups: " + modele.getNbCoups());
     }
     
+    /**
+     * Méthode qui permet de jouer
+     * Elle appelle à chaque fois la méthode adéquate selon le caractère entré
+     * h = deplacerHaut(), b= deplacerBas(), g= deplacerGauche, d= deplacerDroite()
+     * m = melanger(), q=quitter
+     */
     public void jouer() {
         System.out.println("=== JEU DE TAQUIN ===");
         System.out.println("Contrôles :");

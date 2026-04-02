@@ -19,7 +19,9 @@ public abstract  class AbstractModeleEcoutable implements ModeleEcoutable {
         ecouteurs.remove(e);
     }
 
-    // La méthode à appeler à chaque fois qu'une case du taquin bouge !
+    /**
+     * La méthode à appeler à chaque fois qu'une case du taquin bouge !
+    */ 
     public void fireChangement() {
         for (EcouteurModele e : ecouteurs) {
             e.modeleMisAJour(this);

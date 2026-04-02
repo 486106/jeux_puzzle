@@ -14,6 +14,10 @@ import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 
+/**
+ * Vu graphique
+ */
+
 public class ViewGraphique extends JFrame implements EcouteurModele {
 
     private PuzzleModel modele;
@@ -28,7 +32,9 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
     private BufferedImage imageChoisie = null;
     private BufferedImage backgroundImage = null;
 
-    // Chemins des images (à adapter selon votre structure de projet)
+    /**
+     *  Chemins des images selon notre structure de projet
+    */ 
     private static final String[] CHEMINS_IMAGES = {
         "view/image1.jpg",
         "view/image2.jpg",
@@ -36,7 +42,10 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
     };
     private static final String CHEMIN_BACKGROUND = "view/background.jpg";
 
-    // Couleurs du thème
+    /**
+     * Couleurs du thème
+     */
+    
     private static final Color COULEUR_PRIMAIRE    = new Color(52, 152, 219);
     private static final Color COULEUR_SECONDAIRE  = new Color(46, 204, 113);
     private static final Color COULEUR_ACCENT      = new Color(231, 76, 60);
@@ -44,11 +53,17 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
     private static final Color COULEUR_CLAIR       = new Color(236, 240, 241);
     private static final Color COULEUR_OR          = new Color(241, 196, 15);
 
+    /**
+     * Constructeur de la vue graphique
+     *  Charger le fond
+     * CardLayout pour naviguer entre les écrans
+     * Panel de fond avec image
+     */
+
     public ViewGraphique(PuzzleModel modele) {
         this.modele = modele;
         modele.ajoutEcouteur(this);
 
-        // Charger le fond
         chargerImageFond();
 
         setTitle("🧩 Jeu de Taquin");
@@ -57,7 +72,6 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
         setLocationRelativeTo(null);
         setResizable(false);
 
-        // CardLayout pour naviguer entre les écrans
         cardLayout = new CardLayout();
         cardPanel = new JPanel(cardLayout);
         cardPanel.setOpaque(false);
@@ -68,7 +82,6 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
         cardPanel.add(creerEcranChoixImage(),    "choixImage");
         cardPanel.add(creerEcranJeu(),           "jeu");
 
-        // Panel de fond avec image
         JPanel fondPanel = new JPanel(new BorderLayout()) {
             @Override
             protected void paintComponent(Graphics g) {
@@ -98,13 +111,12 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
         cardLayout.show(cardPanel, "accueil");
         setVisible(true);
     }
-
-    // ============================================================
-    //  Chargement de l'image de fond
-    // ============================================================
+    /**
+    * Chargement de l'image de fond
+    * On cherche l'image dans le "classpath" (le dossier build ou src)
+    */
     private void chargerImageFond() {
     try {
-        // On cherche l'image dans le "classpath" (le dossier build ou src)
         java.net.URL url = getClass().getResource("/" + CHEMIN_BACKGROUND);
         if (url != null) {
             backgroundImage = ImageIO.read(url);
@@ -114,9 +126,10 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
     }
 }
 
-    // ============================================================
-    //  ÉCRAN 1 : ACCUEIL
-    // ============================================================
+
+    /**
+     * ÉCRAN 1 : ACCUEIL (selon notre CardLayout)
+     */
     private JPanel creerEcranAccueil() {
         JPanel panel = new JPanel(new GridBagLayout());
         panel.setOpaque(false);
@@ -166,9 +179,12 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
         return panel;
     }
 
-    // ============================================================
-    //  ÉCRAN 2 : CHOIX DU MODE (Chiffres / Image)
-    // ============================================================
+    /**
+     * ÉCRAN 2 : CHOIX DU MODE (Chiffres / Image)
+     * Bouton Jouer avec Chiffres (gauche)
+     * Bouton Jouer avec Image (droite)
+     * Bouton Retour
+     */
     private JPanel creerEcranChoixMode() {
         JPanel panel = new JPanel(new GridBagLayout());
         panel.setOpaque(false);
@@ -295,10 +311,10 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
 
         return carte;
     }
-
-    // ============================================================
-    //  ÉCRAN 3 : CHOIX DE LA TAILLE DE GRILLE
-    // ============================================================
+    
+    /**
+     * ÉCRAN 3 : CHOIX DE LA TAILLE DE GRILLE
+     */
     private JPanel creerEcranChoixTaille() {
         JPanel panel = new JPanel(new GridBagLayout());
         panel.setOpaque(false);
@@ -374,9 +390,9 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
         return panel;
     }
 
-    // ============================================================
-    //  ÉCRAN 4 : CHOIX DE L'IMAGE
-    // ============================================================
+    /**
+     * ÉCRAN 4 : CHOIX DE L'IMAGE(pomme,maison,chiot)
+     */
     private JPanel creerEcranChoixImage() {
         JPanel panel = new JPanel(new GridBagLayout());
         panel.setOpaque(false);
@@ -465,9 +481,9 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
         return panel;
     }
 
-    // ============================================================
-    //  ÉCRAN 5 : JEU
-    // ============================================================
+    /**
+     *  ÉCRAN 5 : JEU
+     */
     private JPanel creerEcranJeu() {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
         panel.setOpaque(false);
@@ -597,9 +613,10 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
         modele.melanger();
     }
 
-    // ============================================================
-    //  MISE À JOUR DE L'AFFICHAGE
-    // ============================================================
+    /**
+     * MISE À JOUR DE L'AFFICHAGE
+     * S'affiche quand le puzzle est Résolu
+     */
    @Override
     public void modeleMisAJour(Object source) {
         afficherGrille();
@@ -616,7 +633,11 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
             );
         }
     }
+    
 
+    /**
+     * Méthode afficher grille qui fait le design de la grille et l'affiche
+     */
     private void afficherGrille() {
         if (boutons == null) return;
 
@@ -690,9 +711,10 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
         }
     }
 
-    // ============================================================
-    //  UTILITAIRES
-    // ============================================================
+
+    /**
+     * UTILITAIRES
+     */
     private JButton creerBoutonStylise(String texte, Color fond, Color texteCouleur, int fontSize) {
         JButton btn = new JButton(texte) {
             @Override
@@ -716,6 +738,9 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
         return btn;
     }
 
+    /**
+     * Pour charger les images quand on choisit le jeu avec les images
+     */
     private BufferedImage chargerImage(String chemin) {
         try {
             java.net.URL url = getClass().getResource("/" + chemin);
@@ -728,6 +753,9 @@ public class ViewGraphique extends JFrame implements EcouteurModele {
         return null;
     }
 
+    /**
+     * On découpe en fragments l'image choisi selon la taille du puzzle que l'utilisateur a choisi
+     */
     private BufferedImage[][] decouperImage(BufferedImage img, int lignes, int colonnes,
                                              int largeurTotale, int hauteurTotale) {
         Image imgScaled = img.getScaledInstance(largeurTotale, hauteurTotale, Image.SCALE_SMOOTH);
