@@ -2,6 +2,13 @@ package controllers;
 
 import java.awt.event.*;
 import model.PuzzleModel;
+import utils.AbstractModeleEcoutable;
+/**
+ * Controlleur  implemente KeyListener, ActionLIstener
+ * KeyLIstener  pour gérer le clavier pour se déplacer
+ * ActionListener  pour la souris et les autres
+ * A chaque fois on notifie les vues avec le fireChangement
+ */
 
 public class ControllerPuzzle implements KeyListener, ActionListener {
 
@@ -11,26 +18,29 @@ public class ControllerPuzzle implements KeyListener, ActionListener {
         this.modele = modele;
     }
 
-    // Gestion du clavier
+    /**
+     * @param e c'est à dire l'evenement du fait de cliquer sur une touche du clavier
+     * on appelle nos méthodes de déplacement selon les touches du clavier ou les touche h,b,g,d
+     */
     @Override
     public void keyPressed(KeyEvent e) {
 
         int key = e.getKeyCode();
         
         if(key == KeyEvent.VK_H || key == KeyEvent.VK_UP){
-            modele.deplacerHaut();
-        }
-
-        if(key == KeyEvent.VK_B || key == KeyEvent.VK_DOWN){
             modele.deplacerBas();
         }
 
+        if(key == KeyEvent.VK_B || key == KeyEvent.VK_DOWN){
+            modele.deplacerHaut();
+        }
+
         if(key == KeyEvent.VK_G || key == KeyEvent.VK_LEFT){
-            modele.deplacerGauche();
+            modele.deplacerDroite();
         }
 
         if(key == KeyEvent.VK_D || key == KeyEvent.VK_RIGHT){
-            modele.deplacerDroite();
+            modele.deplacerGauche();
         }
     }
 
@@ -40,7 +50,11 @@ public class ControllerPuzzle implements KeyListener, ActionListener {
     @Override
     public void keyTyped(KeyEvent e) {}
 
-    // Gestion des boutons
+    /**
+     * Gestion des boutons
+     * @param  e évènement , une action
+     * ici si on déplace avec les souris on notifie les vues
+     */
     @Override
     public void actionPerformed(ActionEvent e){
 
@@ -60,5 +74,6 @@ public class ControllerPuzzle implements KeyListener, ActionListener {
         int c = Integer.parseInt(pos[1]);
 
         modele.deplacer(l,c);
+        modele.fireChangement();
     }
 }
