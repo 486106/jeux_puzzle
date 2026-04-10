@@ -6,9 +6,15 @@ Ce projet est une implémentation du célèbre jeu de puzzle (Taquin) en Java, u
 | Nom du Participant | Partie du code / Responsabilités |
 | :--- | :--- |
 | Mamadou Saliou Bah | [PuzzleModel(une partie) + AbsractModeleEcouteur+EcouteurModel+ModeleEcoutable  ] |
+<<<<<<< HEAD
 | ATTIOGBE Amen | [PuzzleModel(logique de déplacement, méthode mélanger), javadoc, fichier de compilation, Readme, Fichier Jar ] |
 | Assia Lahdar | [Controlleur] + Main + TestViewGraphique|
 | Chaima Haddad | VueGraphique| 
+=======
+| ATTIOGBE Amen | [PuzzleModel, javadoc, fichier de compilation, Fichier Jar ] |
+| Assia Lahdar | [Controlleur] + Rapport +  main.java
+| Chaima Haddad | [VueGraphique(interface du jeux) + TestViewGraphique + Rapport + VueConsole + Readme ] |
+>>>>>>> 5598369eacbdfd25c366a0b34214bb5e787a7771
 
 ## 🚀 Fonctionnalités
 * **Grille personnalisable** (4x4 par défaut).
@@ -25,4 +31,8 @@ Nous avons automatisé la gestion du projet via un script Bash.
 Pour compiler, générer la documentation et lancer le jeu d'un seul coup :
 ```bash
 chmod +x compile.sh
+<<<<<<< HEAD
 ./compile.sh
+=======
+./compile.sh
+>>>>>>> 5598369eacbdfd25c366a0b34214bb5e787a7771

@@ -2,9 +2,9 @@
 # Java compiled files
 *.class
 
+
 # Build folders
 build/
-dist/
 
 # IDE files 
 .nbproject/
